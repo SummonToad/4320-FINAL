@@ -1,17 +1,12 @@
 from flask import Flask, render_template, request, redirect, url_for, session
-from flask_sqlalchemy import SQLAlchemy
 
 import validation
+from models import db, Reservation, Admin
+from seating import get_cost_matrix
 
 app = Flask(__name__)
 app.config.from_object("config")
-db = SQLAlchemy(app)
-
-
-# models
-
-
-# cost matrix
+db.init_app(app)
 
 
 @app.route("/")
